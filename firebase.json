@@ -16,6 +16,215 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/software/ps-trace",
+        "destination": "/ps-trace",
+        "type": 301
+      },
+      {
+        "source": "/software/multitrace-2",
+        "destination": "/multitrace-2",
+        "type": 301
+      },
+      {
+        "source": "/software/pstouch-2",
+        "destination": "/pstouch-2",
+        "type": 301
+      },
+      {
+        "source": "/software/pstrace-xpress-2",
+        "destination": "/pstrace-xpress-2",
+        "type": 301
+      },
+      {
+        "source": "/software/sdksdotnet",
+        "destination": "/myos",
+        "type": 301
+      },
+      {
+        "source": "/software/codehardware",
+        "destination": "/myos",
+        "type": 301
+      },
+      {
+        "source": "/nexus",
+        "destination": "/product/nexus",
+        "type": 301
+      },
+      {
+        "source": "/cs1350pro",
+        "destination": "/product/CS1350Pro%20Potentiostat%20-Galvanostat-EIS%20(5A)",
+        "type": 301
+      },
+      {
+        "source": "/cs2350m",
+        "destination": "/product/CS2350M%20Bipotentiostat(2-channel,%20with%20EIS)",
+        "type": 301
+      },
+      {
+        "source": "/cs350pro",
+        "destination": "/product/CS350Pro%20Potentiostat%20-Galvanostat-%20EIS(5MHz)",
+        "type": 301
+      },
+      {
+        "source": "/single-channel-potentiostat-galvanostat",
+        "destination": "/product/Single-channel%20potentiostat%20galvanostat",
+        "type": 301
+      },
+      {
+        "source": "/all-products",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/electrochemical-accessories",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/e-accessories",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/case",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/amc",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/electrode-array-electrochemical-mapper",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/applications",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/corrosion",
+        "destination": "/corrosion-package",
+        "type": 301
+      },
+      {
+        "source": "/energy",
+        "destination": "/batteries",
+        "type": 301
+      },
+      {
+        "source": "/bio-sensing",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/electrocatalysis",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/fuel-cells",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/environmental-science",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/health-care-pharmacology",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/analytical-physical-chemistry",
+        "destination": "/product",
+        "type": 301
+      },
+      {
+        "source": "/testimonials",
+        "destination": "/about",
+        "type": 301
+      },
+      {
+        "source": "/contact-2",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/cart",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/my-account",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/checkout-2",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/sample-page",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/hello-world",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/8-2",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/9-2",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/wp-admin{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/wp-login.php",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/wp-content/**",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/wp-includes/**",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/wp-sitemap.xml",
+        "destination": "/sitemap.xml",
+        "type": 301
+      },
+      {
+        "source": "/wp-sitemap**",
+        "destination": "/sitemap.xml",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
@@ -26,30 +235,57 @@
       {
         "source": "**",
         "headers": [
-          { "key": "Cache-Control",           "value": "no-cache, max-age=0, must-revalidate" },
-          { "key": "X-Content-Type-Options",  "value": "nosniff" },
-          { "key": "X-Frame-Options",          "value": "DENY" },
-          { "key": "Referrer-Policy",          "value": "strict-origin-when-cross-origin" },
-          { "key": "Permissions-Policy",       "value": "camera=(), microphone=(), geolocation=()" },
-          { "key": "Content-Security-Policy",  "value": "default-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebasestorage.app; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.firebasestorage.app https://*.googleapis.com https://*.googleusercontent.com; font-src 'self'; frame-ancestors 'none';" }
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.firebasestorage.app https://*.googleapis.com https://*.googleusercontent.com https://*.gstatic.com https://i.ytimg.com; connect-src 'self' https://*.googleapis.com https://*.firebasestorage.app https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://www.openstreetmap.org https://classone-systems.firebaseapp.com; media-src 'self' blob: https://*.firebasestorage.app; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'"
+          }
         ]
       },
       {
         "source": "/assets/**",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
         ]
       },
       {
         "source": "**/*.@(webp|png|jpg|jpeg|svg|woff2)",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=2592000" }
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
         ]
       },
       {
-        "source": "/api/**",
+        "source": "/@(robots.txt|sitemap.xml)",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=300" }
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
         ]
       }
     ]

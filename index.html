@@ -3,14 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Force light mode regardless of the device's OS/browser dark setting.
          Stops the browser auto-inverting form controls, scrollbars and inputs. -->
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#16265c" />
+
     <title>Class One Systems — Electrochemical Instrumentation</title>
+    <meta name="description" content="Class One Systems supplies electrochemical instrumentation, potentiostats, galvanostats and battery testing systems across India — with application support, software and accessories." />
+    <link rel="canonical" href="https://classonesystems.in/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Site-level social card. src/lib/seo.js rewrites these per route for
+         crawlers that run JS; link unfurlers that don't (WhatsApp, LinkedIn,
+         Slack) fall back to what is here, so keep it generic and accurate. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Class One Systems" />
+    <meta property="og:title" content="Class One Systems — Electrochemical Instrumentation" />
+    <meta property="og:description" content="Electrochemical instrumentation, potentiostats, galvanostats and battery testing systems — supplied and supported across India." />
+    <meta property="og:url" content="https://classonesystems.in/" />
+    <meta property="og:image" content="https://classonesystems.in/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Class One Systems — Electrochemical Instrumentation" />
+    <meta name="twitter:description" content="Electrochemical instrumentation, potentiostats, galvanostats and battery testing systems — supplied and supported across India." />
+    <meta name="twitter:image" content="https://classonesystems.in/og-image.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Organisation schema: feeds the Google knowledge panel and helps the
+         brand search resolve to this site rather than the similarly-named
+         Class One Systems Ltd on classonesystems.com. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Class One Systems",
+      "url": "https://classonesystems.in/",
+      "logo": "https://classonesystems.in/favicon.png",
+      "description": "Supplier of electrochemical instrumentation, potentiostats, galvanostats and battery testing systems in India.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New Delhi",
+        "addressCountry": "IN"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="app"></div>

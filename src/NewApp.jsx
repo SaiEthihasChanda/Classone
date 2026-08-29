@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { normalizePath } from './utils'
 import { resolveRoute } from './router'
+import { applySeo } from './lib/seo'
 import { useBootstrap } from './lib/store'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
@@ -34,7 +35,7 @@ export default function App() {
 
   useEffect(() => {
     const route = resolveRoute(pathname)
-    document.title = route.title
+    applySeo(pathname, route.title)
   }, [pathname])
 
   // Scroll-reveal: reveal [data-reveal] elements as they enter the viewport.
@@ -95,8 +96,8 @@ export default function App() {
     return (
       <div className="boot-screen">
         <div className="boot-screen__box">
-          <h1>Can't reach the content service</h1>
-          <p>The API isn't responding. Make sure the backend is running on port 4000.</p>
+          <h1>We couldn't load the site</h1>
+          <p>Something went wrong fetching our content. Please check your connection and refresh the page.</p>
         </div>
       </div>
     )
@@ -121,7 +122,11 @@ export default function App() {
     return (
       <div className="app-shell app-shell--admin">
         <main id="content" className="site-main">
-          {Page ? <Page {...(route.pageProps || {})} onNavigate={navigate} /> : null}
+          {/* Admin pages are code-split (see router.js), so the chunk may still
+              be in flight on the first visit to the console. */}
+          <Suspense fallback={<div className="boot-spinner" />}>
+            {Page ? <Page {...(route.pageProps || {})} onNavigate={navigate} /> : null}
+          </Suspense>
         </main>
       </div>
     )

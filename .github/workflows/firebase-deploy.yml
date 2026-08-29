@@ -24,8 +24,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # SITE_URL is the canonical host baked into dist/sitemap.xml and
+      # dist/robots.txt. Change it here (not in code) if the domain ever moves.
       - name: Build
         run: npm run build
+        env:
+          SITE_URL: https://classonesystems.in
 
       # Deploy to the live site on push to main.
       # Firebase returns HTTP 400 "current active version" when the built output

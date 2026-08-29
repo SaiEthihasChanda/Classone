@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { normalizePath } from './utils'
 import { HomePage }               from './pages/HomePage'
 import { AboutPage }              from './pages/AboutPage'
@@ -16,15 +17,20 @@ import { NewsPostPage }           from './pages/NewsPostPage'
 import { EventPage }              from './pages/EventPage'
 import { EnquiryPage }            from './pages/EnquiryPage'
 import { LoginPage }              from './pages/LoginPage'
-import { AdminDashboardPage }     from './pages/AdminDashboardPage'
-import { AdminProductsPage }      from './pages/AdminProductsPage'
-import { AdminSiteManagerPage }   from './pages/AdminSiteManagerPage'
-import { AdminNewsPage }          from './pages/AdminNewsPage'
-import { AdminRecoveryPage }      from './pages/AdminRecoveryPage'
-import { AdminAdminsPage }        from './pages/AdminAdminsPage'
-import { AdminAccountPage }       from './pages/AdminAccountPage'
-import { AdminEnquiriesPage }     from './pages/AdminEnquiriesPage'
+
 import { NotFoundPage }           from './pages/NotFoundPage'
+
+// The admin console is roughly a third of the source but is only ever opened
+// by a handful of staff. Loading it lazily keeps it out of the bundle every
+// public visitor downloads; NewApp renders these behind a <Suspense>.
+const AdminDashboardPage   = lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })))
+const AdminProductsPage    = lazy(() => import('./pages/AdminProductsPage').then(m => ({ default: m.AdminProductsPage })))
+const AdminSiteManagerPage = lazy(() => import('./pages/AdminSiteManagerPage').then(m => ({ default: m.AdminSiteManagerPage })))
+const AdminNewsPage        = lazy(() => import('./pages/AdminNewsPage').then(m => ({ default: m.AdminNewsPage })))
+const AdminRecoveryPage    = lazy(() => import('./pages/AdminRecoveryPage').then(m => ({ default: m.AdminRecoveryPage })))
+const AdminAdminsPage      = lazy(() => import('./pages/AdminAdminsPage').then(m => ({ default: m.AdminAdminsPage })))
+const AdminAccountPage     = lazy(() => import('./pages/AdminAccountPage').then(m => ({ default: m.AdminAccountPage })))
+const AdminEnquiriesPage   = lazy(() => import('./pages/AdminEnquiriesPage').then(m => ({ default: m.AdminEnquiriesPage })))
 
 const categoryRoutes = [
   'single-channel-electrochemical',
@@ -48,6 +54,27 @@ export function registerCategorySlugs(slugs) {
   dynamicCategorySlugs = new Set([...categoryRoutes, ...(slugs || [])])
 }
 
+/**
+ * Decode one path segment back into the raw slug stored in Firestore.
+ *
+ * Several catalog slugs contain spaces and brackets — e.g.
+ * "CS2350M Bipotentiostat(2-channel, with EIS)" — so the browser percent-
+ * encodes them in location.pathname. The Firestore lookup matches the slug
+ * field exactly, so the segment has to be decoded before it is handed on or
+ * the product is simply never found.
+ *
+ * A malformed escape (a stray "%") makes decodeURIComponent throw; fall back
+ * to the raw segment so a hand-typed URL degrades to a 404 page rather than
+ * taking the whole app down.
+ */
+function decodeSegment(segment) {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return segment
+  }
+}
+
 export function resolveRoute(pathname) {
   const path = normalizePath(pathname)
 
@@ -61,7 +88,7 @@ export function resolveRoute(pathname) {
   if (path === '/contact' || path === '/contact/') return { title: 'Contact — ClassOne Systems', component: ContactPage }
   if (path === '/news') return { title: 'News — ClassOne Systems', component: NewsPage }
   if (path.startsWith('/news/')) {
-    const slug = path.replace(/^\/news\//, '').replace(/\/$/, '')
+    const slug = decodeSegment(path.replace(/^\/news\//, '').replace(/\/$/, ''))
     return { title: 'News — ClassOne Systems', component: NewsPostPage, pageProps: { slug } }
   }
   if (path === '/event' || path === '/event/') return { title: 'Event — ClassOne Systems', component: EventPage }
@@ -96,16 +123,19 @@ export function resolveRoute(pathname) {
     }
   }
 
-  // Category pages (built-in + admin-created, registered at runtime)
+  // Category pages (built-in + admin-created, registered at runtime).
+  // Compared against the decoded path so an admin-created slug containing a
+  // space still resolves, the same way product slugs do.
+  const decodedPath = decodeSegment(path)
   for (const key of dynamicCategorySlugs) {
-    if (path === `/${key}` || path === `/${key}/`) {
+    if (decodedPath === `/${key}` || decodedPath === `/${key}/`) {
       return { title: `Products — ClassOne Systems`, component: CategoryPage, pageProps: { categoryKey: key } }
     }
   }
 
   // Product detail pages — slug is the last path segment (matches the DB key)
   if (path.startsWith('/product/')) {
-    const slug = path.replace(/^\/product\//, '').replace(/\/$/, '')
+    const slug = decodeSegment(path.replace(/^\/product\//, '').replace(/\/$/, ''))
     return { title: 'Product — ClassOne Systems', component: ProductDetailPage, pageProps: { slug } }
   }
 
