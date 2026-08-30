@@ -15,10 +15,10 @@ const areaIcons = [Droplet, Activity, Shield, Wave, Dna, FlaskIcon]
 
 /* Trust / credibility stats */
 const stats = [
-  { num: '12+',  label: 'Years of Expertise' },
-  { num: '500+', label: 'Research Institutions' },
-  { num: '7',    label: 'Regional Offices' },
-  { num: '70+',  label: 'Instruments & Systems' },
+  { num: '14+',  label: 'Years of Expertise' },
+  { num: '200+', label: 'Research Institutions' },
+  { num: '6',    label: 'Regional Offices' },
+  { num: '550+', label: 'Instruments & Systems' },
 ]
 
 /* ─── Stars ──────────────────────────────────────────────────── */
