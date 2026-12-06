@@ -1,5 +1,6 @@
 import { useSettings } from '../../lib/store'
 import { AppLink } from '../common/AppLink'
+import { whatsappLink } from '../../lib/links'
 import { Mail, Gmail, MapPin, Facebook, Twitter, Youtube, Whatsapp, ArrowRight } from '../ui/Icons'
 
 const SOCIAL_ICON = { facebook: Facebook, twitter: Twitter, youtube: Youtube }
@@ -17,7 +18,7 @@ export function Footer({ onNavigate }) {
       {/* ── Pre-footer CTA strip ── */}
       <div className="prefooter">
         <div className="container prefooter__inner">
-          <a className="prefooter-card" href={contact.whatsappHref} target="_blank" rel="noreferrer noopener">
+          <a className="prefooter-card" href={whatsappLink(contact)} target="_blank" rel="noreferrer noopener">
             <span className="prefooter-card__icon prefooter-card__icon--green"><Whatsapp /></span>
             <div>
               <strong>Chat via WhatsApp</strong>

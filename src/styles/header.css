@@ -523,3 +523,19 @@
   from { transform: translateX(100vw); }
   to   { transform: translateX(-100%); }
 }
+
+/* Clickable headline: underlined + "Learn more ↗" chip so it reads as a link */
+.headline-bar__link {
+  display: inline-flex; align-items: center; gap: var(--sp-3);
+  color: inherit; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px; cursor: pointer;
+}
+.headline-bar__cta {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid rgba(var(--paper-rgb), 0.55);
+  font-size: 0.82em; font-weight: 700; letter-spacing: 0.03em; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.headline-bar__link:hover .headline-bar__cta,
+.headline-bar__link:focus-visible .headline-bar__cta { background: rgba(var(--paper-rgb), 0.96); color: var(--ink); }
+.headline-bar__link:focus-visible { outline: 2px solid rgba(var(--paper-rgb), 0.9); outline-offset: 2px; border-radius: 4px; }

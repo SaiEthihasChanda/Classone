@@ -1816,3 +1816,8 @@
 
 /* Compact modal (move-to-menu picker) */
 .admin-modal__panel--sm { max-width: 520px; }
+
+/* Headline link field */
+.admin-headrow__link { border-left: 1px solid var(--border); border-radius: 0; }
+.admin-headrow__link.is-invalid { box-shadow: 0 0 0 1.5px #c0392b inset; background: rgba(192,57,43,.06); }
+@media (max-width: 720px) { .admin-headrow { flex-wrap: wrap; } .admin-headrow__input { flex-basis: 60%; } }

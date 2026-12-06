@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../lib/api'
 import { HeadlineBar } from '../layout/HeadlineBar'
+import { safeHref } from '../../lib/links'
 import { X, Trash, Plus, Menu } from '../ui/Icons'
 
 /**
  * Headline-bar manager (the `headlines` collection). Edit the rotating ribbon
- * shown under the top strip on every public page. Text is edited inline; rows
+ * shown under the top strip on every public page. Text and an optional click-through link are edited inline; rows
  * drag to reorder. A live preview shows the ribbon exactly as visitors see it.
  */
 export function HeadlineManager() {
@@ -21,10 +22,15 @@ export function HeadlineManager() {
   useEffect(() => { reload() }, [])
 
   // Local text edits without a round-trip per keystroke; persisted on blur.
-  const setText = (id, text) => setItems(arr => arr.map(h => (h.id === id ? { ...h, text } : h)))
+  const setField = (id, patch) => setItems(arr => arr.map(h => (h.id === id ? { ...h, ...patch } : h)))
   async function saveText(h) {
     setBusy(true)
-    try { await api.update('headlines', h.id, { text: (h.text || '').trim() }) }
+    try {
+      // Normalise the link (adds https:// to bare domains); blank/unsafe → no link.
+      const link = safeHref(h.link)
+      setField(h.id, { link })
+      await api.update('headlines', h.id, { text: (h.text || '').trim(), link })
+    }
     finally { setBusy(false) }
   }
 
@@ -58,7 +64,8 @@ export function HeadlineManager() {
     } finally { setBusy(false) }
   }
 
-  const previewTexts = (items || []).map(h => h.text).filter(t => t && t.trim())
+  const linkInvalid = (h) => !!(h.link || '').trim() && !safeHref(h.link)
+  const previewTexts = (items || []).filter(h => h.text && h.text.trim())
 
   return (
     <div className="admin-products">
@@ -98,10 +105,20 @@ export function HeadlineManager() {
               <input
                 className="admin-headrow__input"
                 value={h.text || ''}
-                onChange={e => setText(h.id, e.target.value)}
+                onChange={e => setField(h.id, { text: e.target.value })}
                 onBlur={() => saveText(h)}
                 placeholder="Type a headline…"
                 aria-label={`Headline ${i + 1}`}
+              />
+              <input
+                className={`admin-headrow__input admin-headrow__link${linkInvalid(h) ? ' is-invalid' : ''}`}
+                value={h.link || ''}
+                onChange={e => setField(h.id, { link: e.target.value })}
+                onBlur={() => saveText(h)}
+                placeholder="Optional link — https://… (makes the banner clickable)"
+                aria-label={`Link for headline ${i + 1}`}
+                aria-invalid={linkInvalid(h)}
+                inputMode="url"
               />
               <button type="button" className="btn btn--ghost btn--sm admin-del" onClick={() => remove(h)} disabled={busy} aria-label="Remove"><Trash /></button>
             </li>

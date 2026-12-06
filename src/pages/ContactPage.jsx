@@ -2,12 +2,15 @@ import { useSite, useCollection, useContent } from '../lib/store'
 import { SectionHeading } from '../components/common/SectionHeading'
 import { PageBanner } from '../components/common/PageBanner'
 import { Mail, Phone, Whatsapp } from '../components/ui/Icons'
+import { whatsappLink } from '../lib/links'
 
 const methodIcon = { whatsapp: <Whatsapp />, email: <Mail />, phone: <Phone /> }
 const methodTone = { whatsapp: 'green', email: 'blue', phone: 'teal' }
 
 export function ContactPage() {
-  const contactMethods = useSite().contactMethods || []
+  const site = useSite()
+  const contactMethods = site.contactMethods || []
+  const waHref = whatsappLink(site.settings?.contact)
   const { data: contactOffices } = useCollection('offices')
   const c = useContent().contact || {}
   return (
@@ -18,7 +21,7 @@ export function ContactPage() {
       <section className="section">
         <div className="container contact-quick">
           {contactMethods.map(m => (
-            <a className="contact-quick-card" key={m.id || m.kind} href={m.href}
+            <a className="contact-quick-card" key={m.id || m.kind} href={m.kind === 'whatsapp' ? waHref : m.href}
               target={m.kind === 'whatsapp' ? '_blank' : undefined}
               rel={m.kind === 'whatsapp' ? 'noreferrer noopener' : undefined}>
               <span className={`contact-quick-card__icon contact-quick-card__icon--${methodTone[m.kind] || 'blue'}`}>
