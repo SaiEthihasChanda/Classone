@@ -21,9 +21,7 @@ export function ContactPage() {
       <section className="section">
         <div className="container contact-quick">
           {contactMethods.map(m => (
-            <a className="contact-quick-card" key={m.id || m.kind} href={m.kind === 'whatsapp' ? waHref : m.href}
-              target={m.kind === 'whatsapp' ? '_blank' : undefined}
-              rel={m.kind === 'whatsapp' ? 'noreferrer noopener' : undefined}>
+            <a className="contact-quick-card" key={m.id || m.kind} href={m.kind === 'whatsapp' ? waHref : m.href}>
               <span className={`contact-quick-card__icon contact-quick-card__icon--${methodTone[m.kind] || 'blue'}`}>
                 {methodIcon[m.kind] || <Mail />}
               </span>

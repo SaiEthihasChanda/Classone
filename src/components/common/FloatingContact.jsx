@@ -10,7 +10,7 @@ export function FloatingContact({ onNavigate }) {
       <AppLink href="/contact" onNavigate={onNavigate} className="float-contact__pill">
         Contact us
       </AppLink>
-      <a className="float-contact__bubble" href={whatsappLink(contact)} target="_blank" rel="noreferrer noopener" aria-label="Open WhatsApp chat">
+      <a className="float-contact__bubble" href={whatsappLink(contact)} aria-label="Open WhatsApp chat">
         <Chat />
       </a>
     </div>

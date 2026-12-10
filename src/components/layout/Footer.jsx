@@ -18,7 +18,7 @@ export function Footer({ onNavigate }) {
       {/* ── Pre-footer CTA strip ── */}
       <div className="prefooter">
         <div className="container prefooter__inner">
-          <a className="prefooter-card" href={whatsappLink(contact)} target="_blank" rel="noreferrer noopener">
+          <a className="prefooter-card" href={whatsappLink(contact)}>
             <span className="prefooter-card__icon prefooter-card__icon--green"><Whatsapp /></span>
             <div>
               <strong>Chat via WhatsApp</strong>

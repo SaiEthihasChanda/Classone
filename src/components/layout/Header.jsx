@@ -6,6 +6,7 @@ import { useTaxonomy } from '../../lib/taxonomy'
 import { api } from '../../lib/api'
 import { AppLink } from '../common/AppLink'
 import { HeadlineBar } from './HeadlineBar'
+import { whatsappLink } from '../../lib/links'
 import { Search, ChevronDown, ChevronRight, Menu, X, Zap, Atom, Code2, Phone, User, Grid, ArrowRight, ArrowUpRight, Box, ImageIcon } from '../ui/Icons'
 
 function BrandLogo({ src }) {
@@ -108,7 +109,7 @@ export function Header({ pathname, onNavigate, onSearchOpen }) {
             ))}
           </div>
           <div className="top-strip__right">
-            <a href={`tel:${contact.phone}`} className="top-strip__tel">
+            <a href={whatsappLink(contact)} className="top-strip__tel" aria-label={`Chat on WhatsApp ${contact.phoneDisplay || ''}`.trim()}>
               <Phone /> {contact.phoneDisplay}
             </a>
             <AppLink href="/news" onNavigate={onNavigate} className="top-strip__news">News</AppLink>
