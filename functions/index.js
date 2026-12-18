@@ -14,7 +14,10 @@ const GMAIL_APP_PASSWORD = defineSecret('GMAIL_APP_PASSWORD')
 
 // The Gmail account that sends the notification email.
 // Must match the account used when generating the App Password.
-const GMAIL_USER = 'saiethihaschanda@gmail.com'
+const GMAIL_USER = 'classonesystemsdev@gmail.com'
+
+// Fallback recipient when settings/site.enquiryEmail is not set.
+const DEFAULT_TO = 'sales@classonesystems.in'
 
 /**
  * Fires whenever a visitor submits the enquiry form.
@@ -31,7 +34,7 @@ exports.onEnquiryCreated = onDocumentCreated(
     // (admin-only write) rather than from the submitted document (public write),
     // which would allow anyone to use this function as an email relay.
     const settingsSnap  = await getFirestore().doc('settings/site').get()
-    const toEmail       = settingsSnap.data()?.enquiryEmail || GMAIL_USER
+    const toEmail       = settingsSnap.data()?.enquiryEmail || DEFAULT_TO
     // Customer's email from the form — used as Reply-To so hitting Reply in
     // Gmail goes straight to the customer, not back to the ClassOne inbox.
     const customerEmail = data['Email ID'] || data['Email'] || data['email'] || ''

@@ -3,7 +3,7 @@ import { api } from '../../lib/api'
 import { useSettings } from '../../lib/store'
 import { ChevronDown, ChevronUp, Trash } from '../ui/Icons'
 
-const DEFAULT_EMAIL = 'saiethihaschanda@gmail.com'
+const DEFAULT_EMAIL = 'sales@classonesystems.in'
 
 // ── Notification email settings ──────────────────────────────────────────────
 
